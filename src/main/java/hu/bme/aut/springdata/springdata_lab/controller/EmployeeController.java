@@ -1,5 +1,7 @@
 package hu.bme.aut.springdata.springdata_lab.controller;
 
+import hu.bme.aut.springdata.springdata_lab.dto.CreateEmployeeRequest;
+import hu.bme.aut.springdata.springdata_lab.dto.CreateEmployeeResponse;
 import hu.bme.aut.springdata.springdata_lab.dto.EmployeeDto;
 import hu.bme.aut.springdata.springdata_lab.entity.Employee;
 import hu.bme.aut.springdata.springdata_lab.mapper.EmployeeMapper;
@@ -34,10 +36,13 @@ public class EmployeeController {
         return ResponseEntity.of(employeeService.findById(id).map(employeeMapper::employeeToDto));
     }
 
-    @PostMapping
+    /*@PostMapping
     public EmployeeDto create(@RequestBody EmployeeDto employee) {
-        //return employeeService.persist(employee);
         return employeeMapper.employeeToDto(employeeService.persist(employeeMapper.dtoToEmployee(employee)));
+    }*/
+    @PostMapping
+    public CreateEmployeeResponse create(@RequestBody CreateEmployeeRequest req) {
+        return employeeService.persist(req);
     }
 
     @PutMapping
